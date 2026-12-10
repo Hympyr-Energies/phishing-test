@@ -4,88 +4,89 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Chargement du document…</title>
+<title>Ouverture du document…</title>
 <style>
   /* =========================================================
      Sensibilisation phishing · charte Hympyr Energies
-     Vert profond #073D27 · Vert action #1F704F
-     Vert énergie #28CB88 · Vert sauge #D5E7DC
+     Phase 1 : peur (glitch + tête de mort pixel). Phase 2 : retournement bienveillant.
      ========================================================= */
   :root{
     --profond:#073D27; --action:#1F704F; --energie:#28CB88; --sauge:#D5E7DC;
-    --graphite:#141A1E; --craie:#F4F6F3; --blanc:#FFFFFF;
+    --craie:#F4F6F3; --blanc:#FFFFFF;
     --head:#073D27; --text:#2C352F; --muted:#5E6B63; --hair:#E2E8E2;
+    --hack:#39FF14; --alerte:#FF2D4B;
     --r-lg:22px; --r-md:14px;
     --ease:cubic-bezier(.4,0,.2,1);
     font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
-  body{background:var(--craie);color:var(--text);overflow:hidden;-webkit-font-smoothing:antialiased}
+  body{background:#04070A;color:var(--text);overflow:hidden;-webkit-font-smoothing:antialiased}
 
-  /* ---------- PHASE 1 : écran « cassé » ---------- */
-  #glitch{
-    position:fixed;inset:0;z-index:30;background:#05120C;
-    display:grid;place-items:center;overflow:hidden;
-  }
-  #glitch .fake{
-    width:min(92vw,560px);color:#cfe9db;text-align:center;
-    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
-    font-size:15px;line-height:1.7;opacity:.9;
-    padding:28px;position:relative;z-index:2;
-  }
-  #glitch .fake .big{font-size:20px;letter-spacing:.02em;margin-bottom:10px;color:#fff}
-  #glitch .bar{height:6px;margin:18px auto 0;width:70%;background:#13351f;border-radius:99px;overflow:hidden}
-  #glitch .bar i{display:block;height:100%;width:0;background:var(--energie);animation:load 2.4s var(--ease) forwards}
-  @keyframes load{0%{width:4%}60%{width:72%}100%{width:96%}}
+  /* ---------- PHASE 1 : écran « compromis » ---------- */
+  #glitch{position:fixed;inset:0;z-index:30;background:radial-gradient(120% 90% at 50% 20%,#0a0f0b 0%,#04070A 70%);overflow:hidden}
+  #glitch.shake{animation:shake .28s steps(2) infinite}
+  @keyframes shake{0%{transform:translate(0,0)}25%{transform:translate(-2px,1px)}50%{transform:translate(2px,-2px)}75%{transform:translate(-1px,-1px)}100%{transform:translate(2px,1px)}}
 
-  /* couches de glitch */
+  #skull{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);
+    width:min(46vw,300px);height:min(46vw,300px);image-rendering:pixelated;
+    filter:drop-shadow(0 0 18px rgba(57,255,20,.45));opacity:0}
+  #skull.on{animation:skullin .5s var(--ease) forwards}
+  @keyframes skullin{from{opacity:0;transform:translate(-50%,-50%) scale(.9)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+
+  .alert-top{position:absolute;top:7%;left:0;right:0;text-align:center;z-index:4;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.32em;
+    font-size:clamp(13px,2.4vw,18px);font-weight:700;color:var(--alerte);opacity:0;
+    text-shadow:0 0 12px rgba(255,45,75,.6)}
+  .alert-top.on{animation:blink 1s steps(2) infinite,fadein .4s forwards}
+  @keyframes blink{50%{opacity:.25}}
+  @keyframes fadein{to{opacity:1}}
+
+  #term{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);
+    width:min(92vw,620px);min-height:150px;z-index:4;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:1.65;
+    color:var(--hack);text-shadow:0 0 6px rgba(57,255,20,.35);white-space:pre-wrap;word-break:break-word}
+  #term .bad{color:var(--alerte);text-shadow:0 0 6px rgba(255,45,75,.4)}
+  #term .cur{display:inline-block;width:9px;height:15px;background:var(--hack);vertical-align:-2px;animation:cur .7s steps(2) infinite}
+  @keyframes cur{50%{opacity:0}}
+
+  .count{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);z-index:5;
+    font-family:ui-monospace,monospace;font-size:clamp(46px,12vw,110px);font-weight:800;color:var(--alerte);
+    opacity:0;text-shadow:0 0 24px rgba(255,45,75,.6);mix-blend-mode:screen}
+  .count.on{opacity:.92}
+
   .gl-layer{position:absolute;inset:0;pointer-events:none;z-index:3}
-  .scan{background:repeating-linear-gradient(0deg,rgba(0,0,0,0) 0 2px,rgba(0,0,0,.22) 2px 3px);opacity:.5;animation:scanmove 7s linear infinite}
+  .scan{background:repeating-linear-gradient(0deg,rgba(0,0,0,0) 0 2px,rgba(0,0,0,.28) 2px 3px);opacity:.55;animation:scanmove 7s linear infinite}
   @keyframes scanmove{to{transform:translateY(3px)}}
-  .rgb{mix-blend-mode:screen;animation:rgbshift .9s steps(2) infinite}
-  .rgb.r{background:linear-gradient(90deg,rgba(255,0,60,.12),transparent 40%)}
-  .rgb.b{background:linear-gradient(270deg,rgba(0,120,255,.12),transparent 40%)}
-  @keyframes rgbshift{0%{transform:translate(0,0)}50%{transform:translate(3px,-2px)}100%{transform:translate(-2px,1px)}}
-  .tear{position:absolute;left:0;right:0;height:14px;background:rgba(207,233,219,.08);
-    box-shadow:0 0 0 1px rgba(40,203,136,.25);animation:tear 2.6s steps(1) infinite}
+  .vign{box-shadow:inset 0 0 180px 40px rgba(0,0,0,.85);z-index:6}
+  .tear{position:absolute;left:0;right:0;height:16px;background:rgba(57,255,20,.06);
+    box-shadow:0 0 0 1px rgba(57,255,20,.28);z-index:4;animation:tear 2.2s steps(1) infinite}
   @keyframes tear{
-    0%{top:12%;opacity:0} 8%{opacity:1} 10%{top:12%} 11%{top:62%} 12%{top:30%;opacity:0}
-    40%{top:78%;opacity:0} 44%{opacity:1} 46%{top:40%} 47%{top:84%;opacity:0}
-    72%{opacity:0} 76%{top:22%;opacity:1} 78%{top:55%;opacity:0} 100%{opacity:0}}
-  #glitch.shake{animation:shake .32s steps(2) infinite}
-  @keyframes shake{0%{transform:translate(0,0)}25%{transform:translate(-2px,1px)}50%{transform:translate(2px,-1px)}75%{transform:translate(-1px,-1px)}100%{transform:translate(1px,1px)}}
-  .flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:5}
+    0%{top:14%;opacity:0}8%{opacity:1}10%{top:14%}11%{top:64%}12%{top:30%;opacity:0}
+    40%{top:80%;opacity:0}44%{opacity:1}46%{top:40%}47%{top:84%;opacity:0}
+    72%{opacity:0}76%{top:22%;opacity:1}78%{top:55%;opacity:0}100%{opacity:0}}
+  .flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:7}
 
-  /* ---------- transition douce ---------- */
-  #glitch.out{animation:fadeout .6s var(--ease) forwards}
+  #glitch.out{animation:fadeout .55s var(--ease) forwards}
   @keyframes fadeout{to{opacity:0;visibility:hidden}}
 
   /* ---------- PHASE 2 : révélation bienveillante ---------- */
-  #reveal{
-    position:fixed;inset:0;z-index:10;display:grid;place-items:center;
-    padding:24px;overflow-y:auto;opacity:0;visibility:hidden;
+  #reveal{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:24px;overflow-y:auto;
+    opacity:0;visibility:hidden;
     background:
       radial-gradient(900px 500px at 80% -10%,rgba(40,203,136,.14),transparent 60%),
       radial-gradient(700px 500px at -10% 110%,rgba(31,112,79,.12),transparent 60%),
-      var(--craie);
-  }
+      var(--craie);}
   #reveal.show{opacity:1;visibility:visible;transition:opacity .6s var(--ease)}
-  .card{
-    width:min(92vw,720px);background:var(--blanc);border:1px solid var(--hair);
-    border-radius:var(--r-lg);padding:clamp(26px,5vw,46px);
-    box-shadow:0 30px 70px -40px rgba(7,61,39,.45);
-    transform:translateY(16px) scale(.985);
-  }
+  .card{width:min(92vw,720px);background:var(--blanc);border:1px solid var(--hair);border-radius:var(--r-lg);
+    padding:clamp(26px,5vw,46px);box-shadow:0 30px 70px -40px rgba(7,61,39,.45);transform:translateY(16px) scale(.985)}
   #reveal.show .card{animation:rise .7s .05s var(--ease) forwards}
   @keyframes rise{to{transform:translateY(0) scale(1)}}
 
   .brand{display:flex;align-items:center;gap:12px;margin-bottom:26px}
-  .brand .sym{width:38px;height:38px;border-radius:11px;flex:none;display:grid;place-items:center;
-    background:var(--profond)}
+  .brand .sym{width:38px;height:38px;border-radius:11px;flex:none;display:grid;place-items:center;background:var(--profond)}
   .brand .sym svg{width:22px;height:22px}
-  .brand .wm{line-height:1}
-  .brand .wm b{display:block;font-size:17px;font-weight:800;letter-spacing:.02em;color:var(--profond)}
+  .brand .wm b{display:block;font-size:17px;font-weight:800;letter-spacing:.02em;color:var(--profond);line-height:1}
   .brand .wm span{font-size:10.5px;font-weight:700;letter-spacing:.42em;color:var(--action);text-transform:uppercase}
 
   .shield{width:66px;height:66px;border-radius:20px;display:grid;place-items:center;margin-bottom:20px;
@@ -101,16 +102,14 @@
   .h2sub{font-size:14px;color:var(--muted);margin-bottom:18px}
 
   .tells{display:grid;gap:12px}
-  .tell{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;
-    padding:16px 18px;border-radius:var(--r-md);background:var(--craie);border:1px solid var(--hair);
-    opacity:0;transform:translateY(10px)}
+  .tell{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;padding:16px 18px;border-radius:var(--r-md);
+    background:var(--craie);border:1px solid var(--hair);opacity:0;transform:translateY(10px)}
   #reveal.show .tell{animation:rise2 .5s var(--ease) forwards}
   #reveal.show .tell:nth-child(1){animation-delay:.30s}
   #reveal.show .tell:nth-child(2){animation-delay:.42s}
   #reveal.show .tell:nth-child(3){animation-delay:.54s}
   @keyframes rise2{to{opacity:1;transform:translateY(0)}}
-  .tell .n{width:30px;height:30px;border-radius:9px;flex:none;display:grid;place-items:center;font-weight:800;font-size:14px;
-    background:var(--profond);color:var(--energie)}
+  .tell .n{width:30px;height:30px;border-radius:9px;flex:none;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--profond);color:var(--energie)}
   .tell h3{font-size:14.5px;color:var(--head);margin-bottom:3px}
   .tell p{font-size:13.5px;color:var(--muted);line-height:1.55}
 
@@ -122,8 +121,8 @@
   .foot .dot{width:4px;height:4px;border-radius:99px;background:var(--muted);opacity:.5}
 
   @media (prefers-reduced-motion:reduce){
-    #glitch .bar i{animation-duration:1.2s}
-    .scan,.rgb,.tear,#glitch.shake,#reveal.show .card,#reveal.show .tell{animation:none!important}
+    #glitch.shake,.scan,.tear,.alert-top.on,.count.on,#reveal.show .card,#reveal.show .tell{animation:none!important}
+    .alert-top.on,.count.on{opacity:1}
     .card,.tell{transform:none;opacity:1}
     #reveal.show{transition:opacity .3s}
   }
@@ -131,79 +130,45 @@
 </head>
 <body>
 
-  <!-- PHASE 1 : écran « cassé » -->
+  <!-- PHASE 1 : écran « compromis » -->
   <div id="glitch" class="shake">
     <div class="gl-layer scan"></div>
-    <div class="gl-layer rgb r"></div>
-    <div class="gl-layer rgb b"></div>
+    <div class="alert-top" id="alert">⚠ ACCÈS NON AUTORISÉ ⚠</div>
+    <canvas id="skull" width="64" height="64"></canvas>
+    <div class="count" id="count"></div>
     <div class="tear"></div>
+    <pre id="term"></pre>
     <div class="flash" id="flash"></div>
-    <div class="fake">
-      <div class="big">Ouverture du document sécurisé…</div>
-      SYS&nbsp;: déchiffrement en cours · ne pas fermer la fenêtre<br>
-      <span id="pct">— initialisation —</span>
-      <div class="bar"><i></i></div>
-    </div>
+    <div class="gl-layer vign"></div>
   </div>
 
   <!-- PHASE 2 : révélation bienveillante -->
   <div id="reveal">
     <div class="card">
       <div class="brand">
-        <span class="sym">
-          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2l2.4 5.6L20 9l-4.2 3.8L17 20l-5-3-5 3 1.2-7.2L4 9l5.6-1.4L12 2z" fill="#28CB88"/></svg>
-        </span>
+        <span class="sym"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2l2.4 5.6L20 9l-4.2 3.8L17 20l-5-3-5 3 1.2-7.2L4 9l5.6-1.4L12 2z" fill="#28CB88"/></svg></span>
         <span class="wm"><b>HYMPYR</b><span>Energies</span></span>
       </div>
-
       <div class="shield">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 3l7 3v5c0 4.4-3 7.5-7 9-4-1.5-7-4.6-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/>
         </svg>
       </div>
-
       <div class="eyebrow">Exercice de sensibilisation · Hympyr Energies</div>
       <h1>Pas de panique — rien n'est cassé.</h1>
-      <p class="lead">Ce document était un <b>test de vigilance</b> interne. Tu viens de cliquer sur un lien piège. Bonne nouvelle : il était inoffensif. <b>Un vrai pirate, lui, ne t'aurait pas prévenu.</b></p>
+      <p class="lead">Oui, on t'a fait peur exprès. Ce document était un <b>test de vigilance</b> interne, et le lien était totalement inoffensif. <b>Un vrai pirate, lui, ne t'aurait pas prévenu</b> — et là, tes fichiers seraient vraiment en danger.</p>
 
       <div class="sep"></div>
-
       <h2>3 indices trahissaient ce message</h2>
       <p class="h2sub">Les mêmes signaux reviennent dans presque tous les mails frauduleux.</p>
-
       <div class="tells">
-        <div class="tell">
-          <span class="n">1</span>
-          <div>
-            <h3>L'adresse de l'expéditeur</h3>
-            <p>Le domaine après le « @ » n'était pas celui d'Hympyr. Un nom affiché rassurant peut cacher une adresse inconnue : vérifie toujours le domaine réel.</p>
-          </div>
-        </div>
-        <div class="tell">
-          <span class="n">2</span>
-          <div>
-            <h3>L'urgence et la menace</h3>
-            <p>« Sous 24 h », « votre accès sera suspendu »… La pression est l'arme n°1 du phishing. Un service interne ne te menace jamais pour te faire cliquer.</p>
-          </div>
-        </div>
-        <div class="tell">
-          <span class="n">3</span>
-          <div>
-            <h3>Le lien qui ment</h3>
-            <p>Le texte du lien et sa vraie destination ne correspondaient pas. Survole un lien (sans cliquer) pour voir où il mène avant d'y aller.</p>
-          </div>
-        </div>
+        <div class="tell"><span class="n">1</span><div><h3>L'adresse de l'expéditeur</h3><p>Le domaine après le « @ » n'était pas celui d'Hympyr. Un nom affiché rassurant peut cacher une adresse inconnue : vérifie toujours le domaine réel.</p></div></div>
+        <div class="tell"><span class="n">2</span><div><h3>L'urgence et la menace</h3><p>« Sous 24 h », « votre accès sera suspendu »… La pression est l'arme n°1 du phishing. Un service interne ne te menace jamais pour te faire cliquer.</p></div></div>
+        <div class="tell"><span class="n">3</span><div><h3>Le lien qui ment</h3><p>Le texte du lien et sa vraie destination ne correspondaient pas. Survole un lien (sans cliquer) pour voir où il mène avant d'y aller.</p></div></div>
       </div>
 
-      <div class="reassure">
-        <b>Aucune donnée n'a été collectée à ton sujet.</b> Ce test est anonyme : seul le fait qu'un clic a eu lieu est compté, jamais ton nom. L'objectif est de se protéger ensemble, pas de pointer qui que ce soit. En cas de doute sur un mail, le bon réflexe : ne clique pas, et préviens ton référent.
-      </div>
-
-      <div class="foot">
-        <span>Hympyr Energies</span><span class="dot"></span>
-        <span>Sécurité &amp; sensibilisation</span><span class="dot"></span>
-        <span>Ce test ne donne lieu à aucune sanction individuelle.</span>
-      </div>
+      <div class="reassure"><b>Aucune donnée n'a été collectée à ton sujet.</b> Ce test est anonyme : seul le fait qu'un clic a eu lieu est compté, jamais ton nom. L'objectif est de se protéger ensemble, pas de pointer qui que ce soit. En cas de doute sur un mail, le bon réflexe : ne clique pas, et préviens ton référent.</div>
+      <div class="foot"><span>Hympyr Energies</span><span class="dot"></span><span>Sécurité &amp; sensibilisation</span><span class="dot"></span><span>Ce test ne donne lieu à aucune sanction individuelle.</span></div>
     </div>
   </div>
 
@@ -211,68 +176,109 @@
 (function(){
   "use strict";
 
-  /* =========================================================
-     1) MESURE ANONYME DU CLIC
-     Le lien du mail porte un code de service, jamais un nom :
-        https://.../?s=COMPTA   ·   ?s=EXPLOITATION   ·   ?s=COMMERCE ...
-     On n'envoie QUE ce code + l'horodatage. Aucune info nominative,
-     aucun cookie, aucune IP stockée côté fonction.
-     Renseigne ENDPOINT avec l'URL de la fonction Supabase (voir dossier
-     fonctions-edge/phishing-clic). Laisse vide pour désactiver la mesure.
-     ========================================================= */
+  /* ===== 1) MESURE ANONYME DU CLIC (code de service uniquement, jamais un nom) ===== */
   var ENDPOINT = "https://cmvkijtlkzfwnzipgstc.supabase.co/functions/v1/phishing-clic";
-
   try{
     var p = new URLSearchParams(location.search);
     var svc = (p.get("s") || "inconnu").slice(0,40).replace(/[^a-zA-Z0-9_\-]/g,"");
     if(ENDPOINT){
       var payload = JSON.stringify({ s: svc });
-      // Content-Type "text/plain" = requête simple : pas de préflight CORS,
-      // l'envoi passe même en cross-origin. La fonction lit le corps comme texte.
-      if(navigator.sendBeacon){
-        navigator.sendBeacon(ENDPOINT, new Blob([payload],{type:"text/plain;charset=UTF-8"}));
-      }else{
-        fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain"},body:payload,keepalive:true,mode:"cors"}).catch(function(){});
-      }
+      if(navigator.sendBeacon){ navigator.sendBeacon(ENDPOINT, new Blob([payload],{type:"text/plain;charset=UTF-8"})); }
+      else{ fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain"},body:payload,keepalive:true,mode:"cors"}).catch(function(){}); }
     }
-  }catch(e){/* la mesure ne doit jamais empêcher l'affichage */}
+  }catch(e){}
 
-  /* =========================================================
-     2) SCÉNARISATION : glitch ~2,5 s puis révélation douce
-     ========================================================= */
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion:reduce)").matches;
-  var glitch = document.getElementById("glitch");
-  var reveal = document.getElementById("reveal");
-  var flash  = document.getElementById("flash");
-  var pct    = document.getElementById("pct");
+  var glitch=document.getElementById("glitch"), reveal=document.getElementById("reveal");
+  var flash=document.getElementById("flash"), term=document.getElementById("term");
+  var alertTop=document.getElementById("alert"), count=document.getElementById("count");
+  var cv=document.getElementById("skull"), sctx=cv.getContext("2d");
 
-  // faux pourcentage de chargement
-  var v = 0;
-  var tick = setInterval(function(){
-    v = Math.min(99, v + Math.floor(6 + Math.random()*14));
-    if(pct) pct.textContent = "déchiffrement " + v + "%";
-  }, 240);
+  /* ===== 2) TÊTE DE MORT PIXEL (dessinée en basse résolution puis agrandie net) ===== */
+  var BM=32, off=document.createElement("canvas"); off.width=off.height=BM;
+  var octx=off.getContext("2d");
+  function rr(c,x,y,w,h,r){ if(c.roundRect){c.beginPath();c.roundRect(x,y,w,h,r);} else {c.beginPath();c.rect(x,y,w,h);} }
+  function drawSkull(color){
+    octx.clearRect(0,0,BM,BM); octx.fillStyle=color;
+    // crâne
+    octx.beginPath(); octx.arc(16,14,11,Math.PI,0); octx.fill();
+    octx.fillRect(5,14,22,7);
+    octx.beginPath(); octx.arc(16,18,11,0,Math.PI*2); octx.fill();
+    // mâchoire
+    rr(octx,10,20,12,9,4); octx.fill();
+    // on creuse yeux / nez / dents
+    octx.globalCompositeOperation="destination-out";
+    octx.beginPath(); octx.arc(11,15,3.7,0,7); octx.fill();
+    octx.beginPath(); octx.arc(21,15,3.7,0,7); octx.fill();
+    octx.beginPath(); octx.moveTo(16,16.5); octx.lineTo(13.6,21); octx.lineTo(18.4,21); octx.closePath(); octx.fill();
+    octx.fillRect(10,22,12,1.1);
+    for(var x=11;x<=21;x+=2){ octx.fillRect(x,23,1,6); }
+    octx.globalCompositeOperation="source-over";
+  }
 
-  var DUR = reduce ? 1200 : 2500;
+  var W=cv.width, H=cv.height, raf=0;
+  function render(){
+    sctx.clearRect(0,0,W,H); sctx.imageSmoothingEnabled=false;
+    // léger dédoublement rouge (effet « corrompu »)
+    if(Math.random()<0.5){ drawSkull("rgba(255,45,75,.55)");
+      sctx.drawImage(off,0,0,BM,BM,(Math.random()*2-1)*4,(Math.random()*2-1)*3,W,H); }
+    // crâne vert, par bandes décalées
+    drawSkull("#39FF14");
+    var bands=8, bh=BM/bands, dh=H/bands;
+    for(var i=0;i<bands;i++){
+      var dx=(Math.random()<0.22)?(Math.random()*2-1)*W*0.07:0;
+      sctx.drawImage(off,0,i*bh,BM,bh, dx,i*dh,W,dh);
+    }
+    raf=requestAnimationFrame(render);
+  }
 
-  // petits « flashs » blancs aléatoires pour l'effet cassé
-  if(!reduce){
-    [700,1300,1900,2250].forEach(function(t){
+  /* ===== 3) FAUX TERMINAL (texte menaçant, 100% fictif) ===== */
+  var lignes=[
+    {t:"> connexion distante établie depuis 185.***.***.42",d:0},
+    {t:"> analyse du poste… <span class='bad'>vulnérabilité détectée</span>",d:650},
+    {t:"> élévation de privilèges… OK",d:1250},
+    {t:"> chiffrement des fichiers en cours :",d:1850},
+    {t:"   RH_salaires.xlsx … <span class='bad'>verrouillé</span>",d:2300},
+    {t:"   contrats_clients.pdf … <span class='bad'>verrouillé</span>",d:2750},
+    {t:"   sauvegarde_compta.zip … <span class='bad'>verrouillé</span>",d:3200},
+    {t:"> <span class='bad'>213 fichiers chiffrés.</span>",d:3700}
+  ];
+  var html="";
+  function ligne(o){ html += o.t + "\n"; term.innerHTML = html + "<span class='cur'></span>"; }
+
+  /* ===== séquence ===== */
+  var DUR = reduce ? 1900 : 5600;
+
+  if(reduce){
+    drawSkull("#39FF14"); sctx.imageSmoothingEnabled=false; sctx.drawImage(off,0,0,BM,BM,0,0,W,H);
+    cv.classList.add("on"); alertTop.classList.add("on");
+    term.innerHTML = "> accès non autorisé détecté\n> chiffrement des fichiers…\n<span class='bad'>213 fichiers chiffrés.</span>";
+  }else{
+    cv.classList.add("on"); alertTop.classList.add("on");
+    render();
+    lignes.forEach(function(o){ setTimeout(function(){ ligne(o); }, o.d); });
+    // flashs rouges/blancs qui montent en intensité
+    [900,1700,2600,3400,4100,4700,5200].forEach(function(t,k){
       setTimeout(function(){
-        flash.style.transition = "none"; flash.style.opacity = ".9";
-        setTimeout(function(){ flash.style.transition="opacity .12s"; flash.style.opacity="0"; },40);
+        flash.style.background = (k%2? "#FF2D4B":"#fff");
+        flash.style.transition="none"; flash.style.opacity = String(0.25 + k*0.08);
+        setTimeout(function(){ flash.style.transition="opacity .12s"; flash.style.opacity="0"; },45);
       }, t);
+    });
+    // compte à rebours anxiogène sur la fin
+    [[4300,"3"],[4750,"2"],[5150,"1"]].forEach(function(c){
+      setTimeout(function(){ count.textContent=c[1]; count.classList.add("on");
+        setTimeout(function(){ count.classList.remove("on"); },320); }, c[0]);
     });
   }
 
   setTimeout(function(){
-    clearInterval(tick);
-    if(pct) pct.textContent = "terminé";
+    if(raf) cancelAnimationFrame(raf);
     glitch.classList.remove("shake");
     glitch.classList.add("out");
     reveal.classList.add("show");
     document.title = "Pas de panique — test de vigilance";
-    setTimeout(function(){ glitch.style.display="none"; }, 650);
+    setTimeout(function(){ glitch.style.display="none"; }, 600);
   }, DUR);
 
 })();
